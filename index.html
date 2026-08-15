@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ASTRA — a luxury fashion e-commerce concept website.">
+  <title>ASTRA — Luxury Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">
+    <p>Complimentary shipping on orders over $250</p>
+    <button id="closeAnnouncement" aria-label="Close announcement">×</button>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">ASTRA</a>
+
+    <nav class="nav-links">
+      <a href="#new">New In</a>
+      <a href="#collection">Collection</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-icon" id="searchBtn" aria-label="Search">Search</button>
+      <button class="nav-icon" id="wishlistBtn" aria-label="Wishlist">
+        Wishlist <span id="wishlistCount">0</span>
+      </button>
+      <button class="nav-icon" id="cartBtn" aria-label="Shopping bag">
+        Bag <span id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">×</button>
+    <a href="#new">New In</a>
+    <a href="#collection">Collection</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#about">About</a>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay">
+    <button class="overlay-close" id="searchClose" aria-label="Close search">×</button>
+    <div class="search-panel">
+      <span class="section-label">Search ASTRA</span>
+      <input id="globalSearch" type="search" placeholder="Search coat, shirt, trousers..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <div>
+        <span class="section-label">Your selection</span>
+        <h2>Shopping Bag</h2>
+      </div>
+      <button class="drawer-close" data-close-drawer="cartDrawer">×</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="shipping-progress">
+        <div class="progress-copy" id="shippingMessage"></div>
+        <div class="progress-bar"><span id="shippingBar"></span></div>
+      </div>
+
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Promo code">
+        <button id="applyPromo">Apply</button>
+      </div>
+      <p id="promoMessage" class="promo-message"></p>
+
+      <div class="price-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <div class="price-row muted">
+        <span>Shipping</span>
+        <span id="shippingCost">$0</span>
+      </div>
+      <div class="price-row total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout ↗</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-head">
+      <div>
+        <span class="section-label">Saved pieces</span>
+        <h2>Wishlist</h2>
+      </div>
+      <button class="drawer-close" data-close-drawer="wishlistDrawer">×</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Autumn / Winter 2026</p>
+        <h1>Quiet Luxury.<br><em>Bold Presence.</em></h1>
+        <p class="hero-text">
+          Modern silhouettes crafted for those who value timeless design,
+          refined detail and effortless confidence.
+        </p>
+        <div class="hero-buttons">
+          <a href="#collection" class="primary-btn">Explore Collection <span>↗</span></a>
+          <button class="secondary-btn" id="heroLookbookBtn">View Lookbook</button>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <p>Designed for modern expression</p>
+        <span>Scroll to explore ↓</span>
+      </div>
+    </section>
+
+   
+
+    <section class="intro reveal" id="new">
+      <p class="section-label">01 — Philosophy</p>
+      <div class="intro-content">
+        <h2>Made to be noticed<br>without asking for attention.</h2>
+        <p>
+          ASTRA blends architectural silhouettes with understated elegance.
+          Every piece is designed to become part of your everyday identity
+          rather than a passing trend.
+        </p>
+      </div>
+    </section>
+
+    <section class="shop-section" id="collection">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-label">02 — Curated Shop</p>
+          <h2>The Collection</h2>
+        </div>
+        <p class="shop-counter"><span id="resultCount">0</span> pieces</p>
+      </div>
+
+      <div class="shop-toolbar reveal">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-category="All">All</button>
+          <button class="filter-pill" data-category="Outerwear">Outerwear</button>
+          <button class="filter-pill" data-category="Shirts">Shirts</button>
+          <button class="filter-pill" data-category="Trousers">Trousers</button>
+          <button class="filter-pill" data-category="Knitwear">Knitwear</button>
+          <button class="filter-pill" data-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="category-banner reveal">
+      <div class="category-image">
+        <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=1800&q=90" alt="Fashion editorial">
+      </div>
+      <div class="category-content">
+        <p class="section-label">Essentials</p>
+        <h2>Refined<br>Everyday Wear</h2>
+        <p>Effortless pieces designed to move from morning to midnight.</p>
+        <a href="#collection" class="light-btn">Shop Essentials ↗</a>
+      </div>
+    </section>
+
+    <section class="features-strip">
+      <article>
+        <span>01</span>
+        <h3>Complimentary Delivery</h3>
+        <p>Free shipping above $250.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>Easy Returns</h3>
+        <p>30-day returns on unworn items.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>Secure Checkout</h3>
+        <p>Protected mock checkout experience.</p>
+      </article>
+      <article>
+        <span>04</span>
+        <h3>Private Releases</h3>
+        <p>Members receive early access.</p>
+      </article>
+    </section>
+
+    <section class="lookbook" id="lookbook">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-label">03 — Editorial</p>
+          <h2>The Lookbook</h2>
+        </div>
+        <p class="lookbook-description">Tailored minimalism meets contemporary streetwear.</p>
+      </div>
+
+      <div class="lookbook-grid">
+        <div class="lookbook-card large reveal">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=90" alt="Fashion lookbook">
+          <div class="lookbook-caption"><span>Editorial 01</span><span>Urban Silence ↗</span></div>
+        </div>
+
+        <div class="lookbook-side">
+          <div class="lookbook-card reveal">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=90" alt="Fashion model">
+            <div class="lookbook-caption"><span>Editorial 02</span><span>Soft Structure ↗</span></div>
+          </div>
+          <div class="lookbook-quote reveal">
+            <span>ASTRA / 26</span>
+            <h3>“Style is what remains after trends disappear.”</h3>
+            <p>Clothing made for individuality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-story" id="about">
+      <div class="story-left reveal">
+        <p class="section-label">04 — Our Story</p>
+        <h2>Designed with intention.</h2>
+      </div>
+      <div class="story-right reveal">
+        <p class="story-big">We believe luxury should be felt rather than announced.</p>
+        <p>
+          From fabric selection to silhouette, every decision is intentional.
+          ASTRA exists between minimalism and expression, creating wardrobe
+          pieces that remain relevant season after season.
+        </p>
+        <button class="text-link button-link" id="storyBtn">Read our values ↗</button>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <p class="section-label">05 — Client Notes</p>
+      <div class="testimonial-shell reveal">
+        <button class="slider-btn" id="prevTestimonial">←</button>
+        <div>
+          <p class="quote" id="testimonialQuote"></p>
+          <p class="quote-author" id="testimonialAuthor"></p>
+        </div>
+        <button class="slider-btn" id="nextTestimonial">→</button>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <p class="section-label">Private Access</p>
+      <h2>Join the world<br>of ASTRA.</h2>
+      <p>Receive collection previews, private releases and editorial stories.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+        <button type="submit">Join ↗</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="footer-logo">ASTRA</a>
+        <p>Modern luxury.<br>Timeless expression.</p>
+      </div>
+      <div class="footer-links">
+        <div><span>Shop</span><a href="#collection">New Arrivals</a><a href="#collection">Outerwear</a><a href="#collection">Essentials</a><a href="#collection">Accessories</a></div>
+        <div><span>Company</span><a href="#about">Our Story</a><a href="#lookbook">Journal</a><a href="mailto:hello@example.com">Contact</a><a href="#about">Careers</a></div>
+        <div><span>Social</span><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ASTRA</p>
+      <p>Portfolio e-commerce concept</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="productModal">
+    <div class="modal-card product-modal-card">
+      <button class="modal-close" data-modal-close="productModal">×</button>
+      <div class="modal-product-image"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-product-copy">
+        <span class="section-label" id="modalCategory"></span>
+        <h2 id="modalName"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-description" id="modalDescription"></p>
+
+        <div class="size-section">
+          <div class="size-title"><span>Select size</span><button id="sizeGuideBtn">Size guide</button></div>
+          <div class="sizes" id="modalSizes"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="checkout-btn" id="modalAddToCart">Add to Bag</button>
+          <button class="wishlist-outline" id="modalWishlist">♡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" data-modal-close="checkoutModal">×</button>
+      <span class="section-label">Mock checkout</span>
+      <h2>Complete your order</h2>
+      <p class="checkout-note">Portfolio demo only — no payment is processed.</p>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+          <label>Full name<input required type="text" placeholder="Alex Morgan"></label>
+          <label>Email<input required type="email" placeholder="alex@example.com"></label>
+          <label class="full">Address<input required type="text" placeholder="Street address"></label>
+          <label>City<input required type="text" placeholder="Kathmandu"></label>
+          <label>Postal code<input required type="text" placeholder="44600"></label>
+        </div>
+
+        <div class="mock-payment">
+          <p>Payment method</p>
+          <label><input type="radio" name="payment" checked> Credit / Debit Card</label>
+          <label><input type="radio" name="payment"> Cash on Delivery</label>
+        </div>
+
+        <button class="checkout-btn" type="submit">Place Demo Order — <span id="checkoutTotalLabel">$0</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="infoModal">
+    <div class="modal-card info-card">
+      <button class="modal-close" data-modal-close="infoModal">×</button>
+      <span class="section-label">ASTRA</span>
+      <h2 id="infoModalTitle"></h2>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
